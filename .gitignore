@@ -1,0 +1,30 @@
+# ============================================================
+# File .gitignore chuẩn cho dự án Java Swing trên NetBeans
+# Mục đích: Tránh xung đột (conflict) khi 5 thành viên dùng GitHub
+# ============================================================
+
+# Thư mục build và xuất file jar của NetBeans (mỗi máy tự sinh lại)
+build/
+dist/
+
+# Cấu hình riêng tư của từng máy trên NetBeans (đường dẫn cục bộ, cửa sổ đang mở...)
+nbproject/private/
+
+# File bytecode biên dịch của Java
+*.class
+
+# File log và file tạm của hệ điều hành / trình soạn thảo
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# File cấu hình của IDE khác (phòng trường hợp có bạn mở bằng VS Code / IntelliJ)
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
