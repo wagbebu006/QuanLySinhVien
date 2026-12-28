@@ -9,6 +9,7 @@ import java.awt.GridBagLayout;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -16,15 +17,16 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import qlsv.model.TaiKhoan;
+import qlsv.util.UITheme;
 
 /**
  * Màn hình Trang chủ (Main Dashboard) của hệ thống Quản lý Sinh viên và Điểm.
- * Chức năng:
- * - Hiển thị thông tin người dùng đang đăng nhập & nút Đăng xuất.
- * - Tích hợp 4 module của các thành viên trong nhóm thông qua JTabbedPane.
- * - Phân quyền hiển thị tab theo vai trò (ADMIN / GIANGVIEN).
+ * Đã tích hợp logo Trường ĐH Công nghệ GTVT (UTT) và ghép hoàn chỉnh
+ * module `PanelQuanLySinhVien` (phần của Hưng).
  */
 public class FormTrangChu extends JFrame {
+
+    private static final long serialVersionUID = 1L;
 
     private final TaiKhoan taiKhoanDangNhap;
     private JTabbedPane tabbedPane;
@@ -39,43 +41,74 @@ public class FormTrangChu extends JFrame {
     }
 
     /**
-     * Dựng khung giao diện chính gồm thanh Header phía trên và JTabbedPane ở giữa.
+     * Dựng khung giao diện chính gồm thanh Header UTT phía trên và JTabbedPane ở giữa.
      */
     private void khoiTaoGiaoDien() {
-        setTitle("Hệ thống Quản lý Sinh viên và Điểm");
+        setTitle("Hệ thống Quản lý Sinh viên và Điểm - UTT");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1000, 650);
-        setMinimumSize(new Dimension(850, 550));
-        setLocationRelativeTo(null); // Căn giữa màn hình
+        setSize(1100, 720);
+        setMinimumSize(new Dimension(920, 620));
+        setLocationRelativeTo(null);
+        UITheme.applyWindowIcon(this);
 
         JPanel pnlChinh = new JPanel(new BorderLayout());
+        pnlChinh.setBackground(UITheme.BG_APP);
 
         // ================= THANH TIÊU ĐỀ (HEADER) =================
         JPanel pnlHeader = new JPanel(new BorderLayout());
-        pnlHeader.setBackground(new Color(25, 118, 210));
-        pnlHeader.setBorder(BorderFactory.createEmptyBorder(12, 18, 12, 18));
+        pnlHeader.setBackground(UITheme.NAVY_PRIMARY);
+        pnlHeader.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 3, 0, UITheme.ORANGE_ACCENT),
+                BorderFactory.createEmptyBorder(8, 16, 8, 20)
+        ));
 
-        JLabel lblTenHeThong = new JLabel("QUẢN LÝ SINH VIÊN & ĐIỂM");
-        lblTenHeThong.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        JPanel pnlBrand = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
+        pnlBrand.setOpaque(false);
+
+        JLabel lblLogo = new JLabel();
+        ImageIcon logo = UITheme.loadIcon(UITheme.LOGO_EMBLEM_PATH, 42, 42);
+        if (logo != null) {
+            lblLogo.setIcon(logo);
+        } else {
+            lblLogo.setText("UTT");
+            lblLogo.setFont(new Font(UITheme.FONT_FAMILY, Font.BOLD, 16));
+            lblLogo.setForeground(UITheme.ORANGE_ACCENT);
+        }
+
+        JPanel pnlBrandText = new JPanel(new java.awt.GridLayout(2, 1, 0, 1));
+        pnlBrandText.setOpaque(false);
+        pnlBrandText.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 16));
+
+        JLabel lblTenHeThong = new JLabel("HỆ THỐNG QUẢN LÝ SINH VIÊN & ĐIỂM");
+        lblTenHeThong.setFont(new Font(UITheme.FONT_FAMILY, Font.BOLD, 17));
         lblTenHeThong.setForeground(Color.WHITE);
-        pnlHeader.add(lblTenHeThong, BorderLayout.WEST);
+
+        JLabel lblTruong = new JLabel("University of Transport Technology (UTT)");
+        lblTruong.setFont(new Font(UITheme.FONT_FAMILY, Font.PLAIN, 12));
+        lblTruong.setForeground(UITheme.ORANGE_SOFT);
+
+        pnlBrandText.add(lblTenHeThong);
+        pnlBrandText.add(lblTruong);
+
+        pnlBrand.add(lblLogo);
+        pnlBrand.add(pnlBrandText);
+        pnlHeader.add(pnlBrand, BorderLayout.WEST);
 
         // Khu vực thông tin user + nút Đăng xuất ở góc phải
-        JPanel pnlNguoiDung = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 0));
+        JPanel pnlNguoiDung = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 4));
         pnlNguoiDung.setOpaque(false);
 
         String tenHienThi = (taiKhoanDangNhap != null) ? taiKhoanDangNhap.getHoTen() : "Khách";
         String vaiTroHienThi = (taiKhoanDangNhap != null) ? taiKhoanDangNhap.getVaiTro() : "N/A";
 
         lblThongTinNguoiDung = new JLabel("Xin chào: " + tenHienThi + "  |  Vai trò: " + vaiTroHienThi);
-        lblThongTinNguoiDung.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        lblThongTinNguoiDung.setFont(new Font(UITheme.FONT_FAMILY, Font.PLAIN, 13));
         lblThongTinNguoiDung.setForeground(Color.WHITE);
+        lblThongTinNguoiDung.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 6));
 
         btnDangXuat = new JButton("Đăng xuất");
-        btnDangXuat.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        btnDangXuat.setBackground(new Color(211, 47, 47));
-        btnDangXuat.setForeground(Color.WHITE);
-        btnDangXuat.setFocusPainted(false);
+        btnDangXuat.setPreferredSize(new Dimension(108, 32));
+        UITheme.styleButton(btnDangXuat, UITheme.ORANGE_ACCENT, UITheme.ORANGE_HOVER, Color.WHITE);
 
         pnlNguoiDung.add(lblThongTinNguoiDung);
         pnlNguoiDung.add(btnDangXuat);
@@ -85,7 +118,8 @@ public class FormTrangChu extends JFrame {
 
         // ================= KHU VỰC CÁC TAB CHỨC NĂNG =================
         tabbedPane = new JTabbedPane();
-        tabbedPane.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        tabbedPane.setFont(new Font(UITheme.FONT_FAMILY, Font.BOLD, 13));
+        tabbedPane.setBackground(UITheme.BG_APP);
         pnlChinh.add(tabbedPane, BorderLayout.CENTER);
 
         setContentPane(pnlChinh);
@@ -93,24 +127,15 @@ public class FormTrangChu extends JFrame {
 
     /**
      * Thêm các tab chức năng dựa trên vai trò của tài khoản đang đăng nhập.
-     *
-     * Lưu ý khi vấn đáp về Phân quyền (Authorization):
-     * - ADMIN: có toàn quyền truy cập đủ 4 tab (Sinh viên, Môn học, Điểm, Thống kê).
-     * - GIANGVIEN: chỉ được phép thao tác trên tab Quản lý Điểm và Thống kê & Báo cáo;
-     *   các tab quản trị danh mục (Sinh viên, Môn học) được ẩn đi để bảo vệ dữ liệu.
+     * - ADMIN: toàn quyền truy cập đủ 4 tab (Sinh viên, Môn học, Điểm, Thống kê).
+     * - GIANGVIEN: chỉ thấy tab Quản lý Điểm và Thống kê & Báo cáo.
      */
     private void phanQuyenGiaoDien() {
         boolean laAdmin = (taiKhoanDangNhap != null && taiKhoanDangNhap.laAdmin());
 
-        // --- TAB 1: QUẢN LÝ SINH VIÊN (Chỉ ADMIN được thấy) ---
+        // --- TAB 1: QUẢN LÝ SINH VIÊN (Chỉ ADMIN được thấy) - ĐÃ GHÉP CODE HƯNG ---
         if (laAdmin) {
-            // TODO [GHÉP CODE HƯNG]: Khi Hưng xong nhánh `hung-sinhvien`, thay dòng dưới bằng:
-            // JPanel pnlSinhVien = new PanelQuanLySinhVien();
-            JPanel pnlSinhVien = taoPanelTam(
-                    "QUẢN LÝ SINH VIÊN",
-                    "Phụ trách: Hưng (nhánh hung-sinhvien)",
-                    "Thay bằng: new PanelQuanLySinhVien()"
-            );
+            JPanel pnlSinhVien = new PanelQuanLySinhVien();
             tabbedPane.addTab("Quản lý Sinh viên", pnlSinhVien);
         }
 
@@ -148,34 +173,33 @@ public class FormTrangChu extends JFrame {
     }
 
     /**
-     * Tạo JPanel tạm (placeholder) để chương trình chạy kiểm thử được ngay
-     * trước khi ghép các panel thật của 4 thành viên còn lại.
+     * Tạo JPanel tạm (placeholder) cho các tab của thành viên khác chưa ghép.
      */
     private JPanel taoPanelTam(String tieuDe, String nguoiPhuTrach, String huongDanGhep) {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(new Color(245, 247, 250));
+        panel.setBackground(UITheme.BG_APP);
 
         JPanel box = new JPanel();
         box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
         box.setBackground(Color.WHITE);
         box.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(210, 218, 226), 1),
-                BorderFactory.createEmptyBorder(30, 50, 30, 50)
+                BorderFactory.createMatteBorder(3, 0, 0, 0, UITheme.ORANGE_ACCENT),
+                UITheme.createCardBorder(30, 50, 30, 50)
         ));
 
         JLabel lblTieuDe = new JLabel(tieuDe);
-        lblTieuDe.setFont(new Font("Segoe UI", Font.BOLD, 20));
-        lblTieuDe.setForeground(new Color(25, 118, 210));
+        lblTieuDe.setFont(new Font(UITheme.FONT_FAMILY, Font.BOLD, 20));
+        lblTieuDe.setForeground(UITheme.NAVY_PRIMARY);
         lblTieuDe.setAlignmentX(CENTER_ALIGNMENT);
 
         JLabel lblPhuTrach = new JLabel(nguoiPhuTrach);
-        lblPhuTrach.setFont(new Font("Segoe UI", Font.PLAIN, 15));
-        lblPhuTrach.setForeground(new Color(66, 66, 66));
+        lblPhuTrach.setFont(new Font(UITheme.FONT_FAMILY, Font.PLAIN, 15));
+        lblPhuTrach.setForeground(UITheme.TEXT_DARK);
         lblPhuTrach.setAlignmentX(CENTER_ALIGNMENT);
 
         JLabel lblGhep = new JLabel(huongDanGhep);
         lblGhep.setFont(new Font("Consolas", Font.ITALIC, 13));
-        lblGhep.setForeground(new Color(120, 120, 120));
+        lblGhep.setForeground(UITheme.TEXT_MUTED);
         lblGhep.setAlignmentX(CENTER_ALIGNMENT);
 
         box.add(lblTieuDe);
