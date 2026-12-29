@@ -434,12 +434,12 @@ private void bao(String s) { JOptionPane.showMessageDialog(this, s); }
     }//GEN-LAST:event_btn_lamMoiActionPerformed
 
     private void btn_timActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_timActionPerformed
-
+             taiBang();
     }//GEN-LAST:event_btn_timActionPerformed
 
     private void txt_timActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_timActionPerformed
         // TODO add your handling code here:
-        taiBang();
+      
     }//GEN-LAST:event_txt_timActionPerformed
 
     private void cbo_xapXepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbo_xapXepActionPerformed
